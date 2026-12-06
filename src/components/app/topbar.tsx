@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { LogOut } from "lucide-react";
+import { Languages, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function Topbar({
@@ -17,6 +17,16 @@ export function Topbar({
 }) {
   const router = useRouter();
 
+  const switchLocale = async (next: "en" | "ar") => {
+    if (next === locale) return;
+    await fetch("/api/auth/locale", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ locale: next }),
+    });
+    router.refresh();
+  };
+
   const signOut = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
     router.push("/login");
@@ -30,8 +40,17 @@ export function Topbar({
       </div>
       <div className="flex items-center gap-3">
         <span className="text-xs text-muted-foreground" dir="auto">
-          {userName} · {locale.toUpperCase()}
+          {userName}
         </span>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => switchLocale(locale === "ar" ? "en" : "ar")}
+          aria-label={locale === "ar" ? "Switch to English" : "التبديل إلى العربية"}
+        >
+          <Languages aria-hidden />
+          <span className="ms-1 text-xs">{locale === "ar" ? "EN" : "AR"}</span>
+        </Button>
         <Button variant="ghost" size="sm" onClick={signOut} aria-label="Sign out">
           <LogOut aria-hidden />
         </Button>

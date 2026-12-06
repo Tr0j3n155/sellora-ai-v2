@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { db } from "@/db";
 import { getWorkspaceForUser } from "@/lib/repo/workspaces";
 import { getSession } from "@/lib/auth/session-server";
-import { getDictionary, type Locale } from "@/lib/i18n/dictionaries";
+import { direction, getDictionary, type Locale } from "@/lib/i18n/dictionaries";
 import { Sidebar } from "@/components/app/sidebar";
 import { Topbar } from "@/components/app/topbar";
 
@@ -29,11 +29,13 @@ export default async function WorkspaceLayout({
     "nav.content": t("nav.content"),
     "nav.products": t("nav.products"),
     "nav.orders": t("nav.orders"),
+    "nav.calendar": t("nav.calendar"),
+    "nav.inbox": t("nav.inbox"),
     "nav.settings": t("nav.settings"),
   };
 
   return (
-    <div className="flex h-dvh overflow-hidden">
+    <div className="flex h-dvh overflow-hidden" dir={direction(locale)} lang={locale}>
       <Sidebar workspaceSlug={workspace.slug} labels={labels} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar
