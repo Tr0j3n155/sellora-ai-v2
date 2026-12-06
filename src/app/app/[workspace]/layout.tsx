@@ -33,6 +33,7 @@ export default async function WorkspaceLayout({
     "nav.inbox": t("nav.inbox"),
     "nav.team": t("nav.team"),
     "nav.brands": t("nav.brands"),
+    "nav.media": t("nav.media"),
     "nav.settings": t("nav.settings"),
   };
 
