@@ -5,23 +5,33 @@ import * as schema from "./schema";
 
 type Db = ReturnType<typeof drizzle<typeof schema>>;
 
-const globalForDb = globalThis as unknown as { __selloraSql?: ReturnType<typeof postgres>; __selloraDb?: Db };
+const globalForDb = globalThis as unknown as { __selloraDb?: Db };
 
 const create = (): Db => {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
     throw new Error("DATABASE_URL is not set. Copy .env.example to .env and fill it in.");
   }
-  const sql = postgres(connectionString, { max: 10, prepare: false });
-  globalForDb.__selloraSql = sql;
-  return drizzle(sql, { schema });
+  return drizzle(postgres(connectionString, { max: 10, prepare: false }), { schema });
 };
 
-export const db: Db = globalForDb.__selloraDb ?? create();
-if (process.env.NODE_ENV !== "production") globalForDb.__selloraDb = db;
+const resolve = (): Db => {
+  if (!globalForDb.__selloraDb) globalForDb.__selloraDb = create();
+  return globalForDb.__selloraDb;
+};
 
-// Driver-agnostic handle so repositories work against both the production driver
-// (postgres-js) and the in-process Postgres used by tests (PGlite).
+/**
+ * Resolved on first use, not at import time, so a build or a health check never needs
+ * a database connection. Repositories take a Database handle, which keeps them testable.
+ */
+export const db: Db = new Proxy({} as Db, {
+  get(_target, property, receiver) {
+    const real = resolve();
+    const value = Reflect.get(real as object, property, receiver);
+    return typeof value === "function" ? value.bind(real) : value;
+  },
+});
+
 export type Database = PgDatabase<any, typeof schema>;
 export type { Db };
 export { schema };
