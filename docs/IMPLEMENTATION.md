@@ -11,7 +11,7 @@ runs in this repository. **Needs credentials** = real code, no live service avai
 | Next.js App Router + TypeScript strict | Done |
 | Design tokens (violet/fuchsia), Radix primitives | Done |
 | Postgres schema, 33 tables, generated migration | Done |
-| Drizzle migrations workflow | Done |
+| Drizzle migrations workflow | Done (`npm run db:migrate` applies `drizzle/*.sql` once each and records them) |
 | Session auth (hashed tokens, httpOnly cookie) | Done, Tested (indirectly) |
 | Supabase auth adapter | Not started (local provider only) |
 | Workspace membership and role matrix | Done, Tested |
@@ -54,10 +54,10 @@ runs in this repository. **Needs credentials** = real code, no live service avai
 | Content items, destinations, publishing results schema | Done |
 | Content Studio API and UI | Done (list and create drafts) |
 | Content calendar | Done (scheduled destinations grouped by day) |
-| Media library and storage adapter | Not started |
+| Media library and storage adapter | Done (Supabase Storage; uploads disabled and explained when unconfigured) |
 | Social account OAuth adapters | Not started (credentials are read from `social_accounts`, none can be connected yet) |
 | Publishing engine with per-destination outcomes | Done for text-only channels; adapters record every attempt in `publishing_results` and refuse to report success without a provider post id |
-| Ads manager | Not started |
+| Ads manager | Done for draft campaigns; no ad platform is called |
 
 ## Sales and conversations
 
@@ -68,7 +68,7 @@ runs in this repository. **Needs credentials** = real code, no live service avai
 | Orders priced server-side with snapshots | Done, Tested |
 | Customers, deals, conversations, messages | Schema only |
 | Unified inbox | Done (conversation list with unread counts); reply sending not built |
-| WhatsApp sending path | Not started |
+| WhatsApp sending path | Done against the Meta Cloud API; needs `WHATSAPP_PHONE_NUMBER_ID` and `WHATSAPP_ACCESS_TOKEN`, otherwise it returns 503 |
 
 ## Platform
 
@@ -99,8 +99,7 @@ content, calendar, inbox, products, orders, brands, team, settings), and nine AP
 
 ## Next up
 
-1. Media library with Supabase Storage upload (schema exists, no upload path yet).
-2. Ads manager and the WhatsApp send path.
-3. Stripe billing, Resend email, Inngest durable runs, Sentry — config-only until credentials exist.
+1. Signed-in Playwright flows against a seeded workspace (needs a real Postgres for the app server).
+2. Stripe billing, Resend email, Inngest durable runs, Sentry — config-only until credentials exist.
 4. Playwright coverage for signed-in flows against a seeded workspace.
 5. Supabase auth adapter.
