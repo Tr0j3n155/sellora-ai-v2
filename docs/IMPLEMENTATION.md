@@ -16,7 +16,7 @@ runs in this repository. **Needs credentials** = real code, no live service avai
 | Supabase auth adapter | Not started (local provider only) |
 | Workspace membership and role matrix | Done, Tested |
 | Server-side tenancy guards | Done, Tested |
-| Row-level-security policies | Not started |
+| Row-level-security policies | Done (`supabase/migrations/0001_rls.sql`, apply with `supabase db push`) |
 | Audit log | Done (task and approval events) |
 
 ## Application core
@@ -45,29 +45,29 @@ runs in this repository. **Needs credentials** = real code, no live service avai
 | Idempotency and single-run guard | Done, Tested |
 | Usage and cost logging | Done |
 | Durable execution via Inngest | Not started (synchronous runner only) |
-| Command Center UI | Not started |
+| Command Center UI | Done (plan, approve, run against real endpoints) |
 
 ## Marketing
 
 | Item | State |
 | --- | --- |
 | Content items, destinations, publishing results schema | Done |
-| Content Studio API and UI | Not started |
-| Content calendar | Not started |
+| Content Studio API and UI | Done (list and create drafts) |
+| Content calendar | Done (scheduled destinations grouped by day) |
 | Media library and storage adapter | Not started |
-| Social account OAuth adapters | Not started |
-| Publishing engine with per-destination outcomes | Not started |
+| Social account OAuth adapters | Not started (credentials are read from `social_accounts`, none can be connected yet) |
+| Publishing engine with per-destination outcomes | Done for text-only channels; adapters record every attempt in `publishing_results` and refuse to report success without a provider post id |
 | Ads manager | Not started |
 
 ## Sales and conversations
 
 | Item | State |
 | --- | --- |
-| Products and variants | Done (schema + repository) |
+| Products and variants | Done, Tested (schema, repository, catalogue view) |
 | Inventory with atomic reservation | Done, Tested |
 | Orders priced server-side with snapshots | Done, Tested |
 | Customers, deals, conversations, messages | Schema only |
-| Unified inbox | Not started |
+| Unified inbox | Done (conversation list with unread counts); reply sending not built |
 | WhatsApp sending path | Not started |
 
 ## Platform
@@ -78,7 +78,7 @@ runs in this repository. **Needs credentials** = real code, no live service avai
 | Resend transactional email | Not started |
 | Sentry | Not started |
 | Playwright end-to-end suite | Not started |
-| Landing page | Not started |
+| Landing page | Done |
 | Vercel and Supabase setup guides | Not started |
 
 ## Test inventory
@@ -89,3 +89,17 @@ runs in this repository. **Needs credentials** = real code, no live service avai
 - `tests/inventory.test.ts` — oversell refusal, concurrency, movement log
 - `tests/orders.test.ts` — database pricing, totals, stock reservation, cross-tenant rejection
 - `tests/ai-command.test.ts` — plan/approve/execute separation, permissions, single run
+- `tests/publishing.test.ts` — adapters refuse to fake a publish without credentials, media or a post id
+
+## Routes
+
+18 routes build clean: landing, login, register, eight workspace pages (overview, command, content, calendar, inbox,
+products, orders, settings), five API handlers. `npx tsc --noEmit`, `npm run build` and `npx vitest run` (26 tests,
+7 files) all pass as of the latest commit.
+
+## Next up
+
+1. Arabic/English toggle wired to the session locale (dictionaries and RTL direction are in place).
+2. Stripe billing, Resend email, Inngest durable runs, Sentry — config-only until credentials exist.
+3. Playwright end-to-end suite against a seeded workspace.
+4. Supabase auth adapter and the Vercel/Supabase setup guides.
