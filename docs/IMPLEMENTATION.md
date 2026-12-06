@@ -25,10 +25,10 @@ runs in this repository. **Needs credentials** = real code, no live service avai
 | --- | --- |
 | App shell: sidebar, header, workspace context | Done |
 | Overview page with real counts | Done |
-| Onboarding | Not started |
-| Team and permissions screens | Not started |
-| Brand switcher | Not started (schema only) |
-| Arabic/English UI toggle | Dictionaries done; toggle not wired |
+| Onboarding | Done (explicit currency, timezone and modules; no country assumed) |
+| Team and permissions screens | Done (member list, invite with hashed token, accept page, role-gated) |
+| Brands | Done (list and create; switching brands inside modules not wired yet) |
+| Arabic/English UI toggle | Done (writes the user locale, sets RTL and `lang` on the workspace shell) |
 
 ## AI Command Center
 
@@ -93,13 +93,14 @@ runs in this repository. **Needs credentials** = real code, no live service avai
 
 ## Routes
 
-18 routes build clean: landing, login, register, eight workspace pages (overview, command, content, calendar, inbox,
-products, orders, settings), five API handlers. `npx tsc --noEmit`, `npm run build` and `npx vitest run` (26 tests,
+24 routes build clean: landing, login, register, onboarding, invite accept, ten workspace pages (overview, command,
+content, calendar, inbox, products, orders, brands, team, settings), and nine API handlers. `npx tsc --noEmit`, `npm run build` and `npx vitest run` (26 tests,
 7 files) all pass as of the latest commit.
 
 ## Next up
 
-1. Arabic/English toggle wired to the session locale (dictionaries and RTL direction are in place).
-2. Stripe billing, Resend email, Inngest durable runs, Sentry — config-only until credentials exist.
-3. Playwright end-to-end suite against a seeded workspace.
-4. Supabase auth adapter and the Vercel/Supabase setup guides.
+1. Media library with Supabase Storage upload (schema exists, no upload path yet).
+2. Ads manager and the WhatsApp send path.
+3. Stripe billing, Resend email, Inngest durable runs, Sentry — config-only until credentials exist.
+4. Playwright coverage for signed-in flows against a seeded workspace.
+5. Supabase auth adapter.
