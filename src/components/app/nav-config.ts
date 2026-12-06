@@ -1,4 +1,4 @@
-import { Boxes, CalendarDays, Inbox, LayoutDashboard, Package, Receipt, Settings, Sparkles } from "lucide-react";
+import { Boxes, CalendarDays, Inbox, LayoutDashboard, Package, Receipt, Settings, Sparkles, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 export type NavItem = { key: string; href: string; labelKey: string; icon: LucideIcon; module: string };
@@ -11,5 +11,6 @@ export const NAV_ITEMS: NavItem[] = [
   { key: "inbox", href: "/inbox", labelKey: "nav.inbox", icon: Inbox, module: "marketing" },
   { key: "products", href: "/products", labelKey: "nav.products", icon: Package, module: "sales" },
   { key: "orders", href: "/orders", labelKey: "nav.orders", icon: Receipt, module: "sales" },
+  { key: "team", href: "/team", labelKey: "nav.team", icon: Users, module: "settings" },
   { key: "settings", href: "/settings", labelKey: "nav.settings", icon: Settings, module: "settings" },
 ];
