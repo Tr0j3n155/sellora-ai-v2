@@ -99,7 +99,7 @@ content, calendar, inbox, products, orders, brands, team, settings), and nine AP
 
 ## Next up
 
-1. Signed-in Playwright flows against a seeded workspace (needs a real Postgres for the app server).
+1. Signed-in Playwright flows. `scripts/dev-db.ts` serves PGlite over the Postgres wire protocol and the app connects to it, but the app's own queries against that server hang: a plain `postgres` client runs selects and transactions against it fine, while a request through Next stalls with no server-side error. Not resolved yet, so the spec stays `test.fixme`.
 2. Stripe billing, Resend email, Inngest durable runs, Sentry — config-only until credentials exist.
 4. Playwright coverage for signed-in flows against a seeded workspace.
 5. Supabase auth adapter.

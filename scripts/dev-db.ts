@@ -10,7 +10,7 @@ const main = async () => {
   const sql = readFileSync(join(process.cwd(), "drizzle/0000_init.sql"), "utf8");
   await db.exec(sql);
 
-  const server = new PGLiteSocketServer({ db, port, host: "127.0.0.1" });
+  const server = new PGLiteSocketServer({ db, port, host: "127.0.0.1", idleTimeout: 0, maxConnections: 10 });
   await server.start();
   console.log(`PGlite listening on postgres://postgres:postgres@127.0.0.1:${port}/postgres`);
 
