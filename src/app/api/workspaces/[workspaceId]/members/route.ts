@@ -68,8 +68,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ wor
     return NextResponse.json(
       {
         invitation: { id: invitation!.id, email, role: parsed.data.role, expiresAt },
+        acceptPath: `/invite/${token}`,
         emailSent: false,
-        note: "Invitation recorded with a hashed token. No email was sent because Resend is not configured, and the accept page is not built yet, so the invitation cannot be redeemed until both exist.",
+        note: "Invitation recorded. No email was sent because Resend is not configured, so share the accept link yourself.",
       },
       { status: 201 },
     );

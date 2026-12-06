@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 export function InviteForm({ workspaceId }: { workspaceId: string }) {
   const router = useRouter();
   const [message, setMessage] = useState<string | null>(null);
+  const [acceptPath, setAcceptPath] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -25,13 +26,14 @@ export function InviteForm({ workspaceId }: { workspaceId: string }) {
       body: JSON.stringify({ email: form.get("email"), role: form.get("role") }),
     });
 
-    const body = (await response.json().catch(() => ({}))) as { error?: string; note?: string };
+    const body = (await response.json().catch(() => ({}))) as { error?: string; note?: string; acceptPath?: string };
     setPending(false);
     if (!response.ok) {
       setError(body.error ?? "Something went wrong");
       return;
     }
     setMessage(body.note ?? "Invitation recorded");
+    setAcceptPath(body.acceptPath ?? null);
     event.currentTarget.reset();
     router.refresh();
   };
@@ -66,6 +68,14 @@ export function InviteForm({ workspaceId }: { workspaceId: string }) {
         </p>
       ) : null}
       {message ? <p className="text-sm text-muted-foreground">{message}</p> : null}
+      {acceptPath ? (
+        <p className="text-sm">
+          Accept link:{" "}
+          <a className="break-all text-primary underline-offset-4 hover:underline" href={acceptPath}>
+            {typeof window === "undefined" ? acceptPath : `${window.location.origin}${acceptPath}`}
+          </a>
+        </p>
+      ) : null}
     </form>
   );
 }
