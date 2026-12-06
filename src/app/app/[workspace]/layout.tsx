@@ -32,6 +32,7 @@ export default async function WorkspaceLayout({
     "nav.calendar": t("nav.calendar"),
     "nav.inbox": t("nav.inbox"),
     "nav.team": t("nav.team"),
+    "nav.brands": t("nav.brands"),
     "nav.settings": t("nav.settings"),
   };
 
