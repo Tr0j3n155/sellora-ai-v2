@@ -13,16 +13,24 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
-  webServer: {
+  webServer: [
+    {
+      command: "npx tsx scripts/dev-db.ts",
+      port: 5433,
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+    {
     command: `npm run build && npx next start --port ${PORT}`,
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
     env: {
       SESSION_SECRET: "e2e-session-secret-that-is-long-enough-to-pass",
-      DATABASE_URL: "postgres://e2e:e2e@127.0.0.1:5432/e2e",
-      DIRECT_DATABASE_URL: "postgres://e2e:e2e@127.0.0.1:5432/e2e",
+      DATABASE_URL: "postgres://postgres:postgres@127.0.0.1:5433/postgres",
+      DIRECT_DATABASE_URL: "postgres://postgres:postgres@127.0.0.1:5433/postgres",
       NEXT_PUBLIC_APP_URL: `http://127.0.0.1:${PORT}`,
     },
-  },
+    },
+  ],
 });
