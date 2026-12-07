@@ -70,7 +70,7 @@ export default async function OverviewPage({ params }: { params: Promise<{ works
       </div>
       <Card>
         <CardHeader>
-          <CardTitle>{t("overview.subtitle")}</CardTitle>
+          <CardTitle>{t("overview.empty")}</CardTitle>
         </CardHeader>
         <CardContent className="flex items-center gap-2 text-sm text-muted-foreground">
           <Badge variant="outline">{workspace.timezone}</Badge>

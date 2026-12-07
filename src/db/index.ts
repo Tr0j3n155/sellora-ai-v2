@@ -12,7 +12,11 @@ const create = (): Db => {
   if (!connectionString) {
     throw new Error("DATABASE_URL is not set. Copy .env.example to .env and fill it in.");
   }
-  return drizzle(postgres(connectionString, { max: 10, prepare: false }), { schema });
+  // Supabase's transaction pooler rejects prepared statements, so they stay off by default.
+  // Set PG_PREPARE=true only for a direct connection that supports them (local Postgres, PGlite).
+  const prepare = process.env.PG_PREPARE === "true";
+  const max = Number(process.env.PG_POOL_MAX ?? 10);
+  return drizzle(postgres(connectionString, { max, prepare }), { schema });
 };
 
 const resolve = (): Db => {
